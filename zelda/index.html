@@ -94,7 +94,7 @@ function hash(a){let h=2166136261;for(let i=0;i<a.length;i++)h=Math.imul(h^a[i],
 function encode(a){let s='';for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode.apply(null,a.subarray(i,i+8192));return btoa(s)}
 function decode(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
 function showGame(){app.classList.add('playing');$('home').hidden=true;$('controls').hidden=false;$('panel').hidden=true;panelOpen=false}
-function setMute(v){muted=v;$('sound').textContent='Son : '+(v?'OFF':'ON');if(browser&&browser.speakers&&browser.speakers.audioContext){const ac=browser.speakers.audioContext;try{if(v)ac.suspend();else ac.resume()}catch(e){}}}
+function setMute(v){muted=v;$('sound').textContent='Son : '+(v?'OFF':'ON');if(browser&&browser.nes&&browser.nes.opts){const opts=browser.nes.opts;if(!browser._pocketAudioSample)browser._pocketAudioSample=opts.onAudioSample;if(typeof browser._pocketAudioSample==='function')opts.onAudioSample=v?function(){}:browser._pocketAudioSample}}
 function signal(n,on){
  if(mode==='nes'&&browser){const c=window.jsnes.Controller['BUTTON_'+n.toUpperCase()];if(c!==undefined)(on?browser.nes.buttonDown:browser.nes.buttonUp).call(browser.nes,1,c)}
  if(mode==='demo'&&on&&demo){if(n==='start'){demo.inventory=!demo.inventory;return}if(n==='a')attack();if(n==='b')useItem()}
@@ -141,7 +141,7 @@ $('sound').onclick=()=>setMute(!muted);
 $('save').onclick=()=>{try{const ok=mode==='nes'?put('state-'+romKey,JSON.stringify(browser.nes.toJSON())):put('demo',JSON.stringify(demo));$('panelStatus').textContent=ok?'Sauvegarde locale enregistrée.':'Stockage local indisponible ou plein.';$('restore').disabled=!ok}catch(e){$('panelStatus').textContent='Sauvegarde impossible : '+e.message}};
 $('restore').onclick=()=>{try{if(mode==='nes'){const s=get('state-'+romKey);if(!s)throw new Error('Aucune sauvegarde');browser.nes.fromJSON(JSON.parse(s))}else{const s=get('demo');if(!s)throw new Error('Aucune sauvegarde');demo=JSON.parse(s)}closePanel()}catch(e){$('panelStatus').textContent=e.message}};
 $('restart').onclick=()=>{if(!confirm('Recommencer depuis le début ?'))return;clearInputs();if(mode==='nes'){try{browser.loadROM(rom);closePanel()}catch(e){$('panelStatus').textContent=e.message}}else{demo=newDemo();closePanel()}};
-window.addEventListener('resize',()=>{if(browser)browser.fitInParent()});
+window.addEventListener('resize',()=>{clearInputs();if(browser)browser.fitInParent()});
 if(get('opacity')){$('opacity').value=get('opacity');document.documentElement.style.setProperty('--control',get('opacity'))}refreshContinue();
 
 const W=256,H=240,Y=48,T=16;
@@ -163,7 +163,7 @@ function updateDemo(){
  const n=['up','down','left','right'].find(k=>held.has(k));if(n){d.face=n;const v=dirs[n],x=d.x+v[0]*1.5,y=d.y+v[1]*1.5,m=maps[d.room];d.step++;
  if(d.room===3&&y>232&&Math.abs(x-128)<18){enter(0,42,105);return}
  if(d.room===0&&x>34&&x<50&&y<91&&y>78){enter(3,128,219);return}
- if(x<8&&m.exits.left!==undefined){enter(m.exits.left,246,y);return}if(x>248&&m.exits.right!==undefined){enter(m.exits.right,10,y);return}
+ if(x<8&&m.exits.left!==undefined){enter(m.exits.left,246,128);return}if(x>248&&m.exits.right!==undefined){enter(m.exits.right,10,128);return}
  if(y<Y+8&&m.exits.up!==undefined&&Math.abs(x-128)<32){enter(m.exits.up,x,230);return}if(y>232&&m.exits.down!==undefined&&Math.abs(x-128)<32){enter(m.exits.down,x,58);return}
  if(!blocked(x,d.y))d.x=x;if(!blocked(d.x,y))d.y=y}
  if(d.room===3&&!d.sword&&Math.hypot(d.x-128,d.y-126)<14){d.sword=true;sfx(880,'triangle',.2)}
