@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-02-v1",
+  "version": "2026-12-07-v1",
   "purpose": "Automatic learning layer for Confluence of Minds content performance. Updated by the weekly performance analyst and read by the autonomous editor before future publishing decisions.",
   "site_analytics": {
     "status": "not_instrumented",
@@ -410,24 +410,23 @@
     }
   ],
   "editor_feedback": {
-    "updated_at": "2026-11-02",
-    "status": "measurement_gap_and_editorial_reallocation",
+    "updated_at": "2026-12-07",
+    "status": "discovery_led_refocus_and_provenance_gap",
     "current_priority": [
-      "repair Buffer-to-GitHub post ID reconciliation and verify approval/QC metadata",
-      "test Stray Dogs creator value demonstration with trackable genuine conversion",
-      "use Voynich-like visually documented mysteries and concentrated YouTube hypotheses",
-      "improve first-three-second story payoff and retention on TikTok",
-      "explicit owned audience / website source attribution and clean QC proof",
-      "1-2 strong masters per week, no generic filler"
+      "One independent sensory proof / real artifact descendant of sound-history success with direct relevant CoM bridge when natural.",
+      "One or two science/culture-to-world stories with meaningful on-screen project entry point (Titan/Anjin or comparable approved assets), rather than broad fact-only reach.",
+      "One actual creator-value example for Stray Dogs if appropriate rights and explicit approval are available; prioritize verified collaborations and sharing over more generic invitations.",
+      "Selective personal/story or product demo only if distinctive and concretely intelligible; preserve original creative identity. No generic filler.",
+      "Keep existing publication log approval/QC provenance accurate; no new tracker or permission. Judge actual attention and direct interest separately."
     ],
     "stop": [
-      "generic prompts/quote filler",
-      "automated unsupervised legacy queue publication",
-      "falsely inferring subscriptions/applications from individual posts",
-      "all-platform identical long masters without format justification",
-      "assuming visual/audio QC without actual media inspection"
+      "generic prompt/quote filler",
+      "assuming broad curiosity views equal discovery of creations",
+      "treating invitations, consent to share or audience counts as actual reach",
+      "declaring family SCALE from one viral post or unlogged provenance",
+      "claiming visual/audio QC without inspecting final media"
     ],
-    "evidence_rule": "Only explicitly approved, visually checked final masters with source-traced platform IDs and mature comparable metrics may support SCALE; treat unlogged/legacy posts as uncertain, not automatically unapproved."
+    "evidence_rule": "No clean family SCALE without repeated comparable approved and QC-inspected masters; use current individual breakthrough as a priority hypothesis. Preserve scope, schedule and safeguards."
   },
   "methodology_corrections": [
     {
@@ -919,6 +918,418 @@
         "30 of 45 current sent Buffer posts are absent from the GitHub publication log, invalidating automated approval-status learning until repaired."
       ],
       "interpretation_status": "mixed_execution_and_measurement_provenance"
+    },
+    {
+      "date": "2026-12-07",
+      "current_window": "2026-11-07/2026-12-06",
+      "previous_window": "2026-10-08/2026-11-06",
+      "timezone": "Europe/Paris",
+      "priority": "Discoverability of actual CoM creations; verified attention, voluntary propagation and downstream interest separately. No new tracker, automation, outreach or publishing permission.",
+      "source_priority": {
+        "primary": "Metricool brand 7019567, evolution and Instagram/TikTok published-cohort rows",
+        "secondary": "Buffer My Organization, sent post metrics as retrieved 2026-12-07",
+        "editorial": "com-publication-log.json, com-content-map.json, com-performance.json, com-outreach-log.json, com-outreach-queue.json, com-distribution-map.json, com-production-standard.md, com-quality-gate.json",
+        "conversion": "Existing Straydogs workbook (form responses, Suivi, overview) and CoM partner register; statuses as recorded, not independently revalidated against every underlying email."
+      },
+      "comparison_quality": {
+        "status": "PARTIAL; descriptive, not causal",
+        "limitations": [
+          "Two equal 30-day completed local-day windows; previous snapshot used different windows, do not mix totals.",
+          "Metricool published cohort totals are observations at extraction, not equal-age or necessarily activity-period metrics. YouTube evolution only includes observed view days through Dec 3 (25 non-null days); Dec 4 breakout not captured by that primary series. YouTube published-in-range rows empty both periods; Buffer provides secondary per-post figures.",
+          "TikTok Metricool retention, traffic-source and reach fields null on individual posts; Buffer watch time/reach used. TikTok profile views and website data only terminal placeholder zero rows; no verified profile-to-site conversion.",
+          "Instagram reach summed per publication is not deduplicated across posts. Missing metric is unknown, not zero.",
+          "Every current Buffer post lacks a matching GitHub publication record. No clean approval/QC cohort independently established; cannot declare family SCALE or use absence as proof of unauthorized posting.",
+          "Final video exports not retrievable in this review (R2 download DNS failure and web open inaccessible). Caption/source metadata, length and measured retention are auditable; first frames, typography, visual sameness, generic AI look and actual sound cannot be certified. Newest breakout is only 3 days old."
+        ]
+      },
+      "platform_trends": {
+        "instagram": {
+          "current": {
+            "reels": 8,
+            "reel_views": 2473,
+            "reel_reach_sum": 2003,
+            "likes": 48,
+            "comments": 4,
+            "shares": 4,
+            "saves": 5,
+            "followers_last": 1044,
+            "gained": 6,
+            "lost": 8,
+            "net": -2
+          },
+          "previous": {
+            "reels": 10,
+            "reel_views": 924,
+            "reel_reach_sum": 667,
+            "likes": 32,
+            "comments": 0,
+            "shares": 15,
+            "saves": 2,
+            "followers_last": 1046,
+            "gained": 12,
+            "lost": 7,
+            "net": 5
+          },
+          "buffer": {
+            "current_median_views": 151.5,
+            "previous_median_views": 119.5,
+            "current_median_watch_sec": 3.495,
+            "previous_median_watch_sec": 3.78
+          },
+          "interpretation": "Views +168% with fewer posts; one recording supplies 56% of views and all comments. Excluding it remaining seven average 154 views vs prior 92.4. Shares decline 15 to 4, follower balance reverses; one outlier does not prove a platform-wide transformation."
+        },
+        "tiktok": {
+          "current": {
+            "videos": 8,
+            "published_cohort_views": 2884,
+            "likes": 21,
+            "comments": 0,
+            "shares": 1,
+            "followers_last_observed": 16,
+            "followers_last_date": "2026-12-04",
+            "net_reported": 2
+          },
+          "previous": {
+            "videos": 11,
+            "published_cohort_views": 1337,
+            "likes": 51,
+            "comments": 0,
+            "shares": 0,
+            "followers_last": 14,
+            "net_reported": 5
+          },
+          "buffer": {
+            "current_median_views": 299.5,
+            "previous_median_views": 99,
+            "current_median_watch_sec": 3.105,
+            "previous_median_watch_sec": 4.25,
+            "current_mean_watch_sec": 3.15375,
+            "previous_mean_watch_sec": 4.23,
+            "views_current": 2884,
+            "views_previous": 1391
+          },
+          "interpretation": "Published-cohort views +116%, median views triples, views per video 360.5 vs 121.5 primary. Likes per 1000 views fall 38.1 to 7.3, median watch declines; one share only. Broad exposure not yet durable interest. For You/non-follower traffic unavailable."
+        },
+        "youtube": {
+          "current": {
+            "metricool_observed_activity_views": 795,
+            "observed_view_days": 25,
+            "through": "2026-12-03",
+            "subscribers_last": 10,
+            "gains_reported": 1,
+            "revenue_observed": 0,
+            "buffer_posts": 8,
+            "buffer_cohort_views": 1991,
+            "buffer_median_views": 119,
+            "buffer_likes": 34,
+            "buffer_comments": 0
+          },
+          "previous": {
+            "metricool_observed_activity_views": 950,
+            "observed_view_days": 29,
+            "through": "2026-11-06",
+            "subscribers_last": 8,
+            "gains_reported": 8,
+            "revenue_observed": 0,
+            "buffer_posts": 12,
+            "buffer_cohort_views": 948,
+            "buffer_median_views": 39.5,
+            "buffer_likes": 13,
+            "buffer_comments": 1
+          },
+          "interpretation": "Buffer cohort attention +110% and median triples despite fewer posts, concentrated in sound-history breakout (62% of current views). Primary activity data incomplete and cannot conclude decline/growth from 795 vs 950. Subscriber stock +2 vs prior endpoint, one recorded gain in incomplete daily series, no post attribution. Retention, shares, unique new viewers not exposed."
+        },
+        "facebook": {
+          "current": {
+            "followers_last_observed": 2,
+            "gains": 0,
+            "losses": 0,
+            "no_new_reel_observed": true
+          },
+          "previous": {
+            "followers_last": 2,
+            "gains": 1,
+            "losses": 0,
+            "no_new_reel_observed": true
+          },
+          "interpretation": "No meaningful new creative sample; no reallocation."
+        }
+      },
+      "standout_posts": [
+        {
+          "date": "2026-12-04",
+          "family": "Sensory historical evidence / first-hand sound",
+          "title": "Au clair de la lune, 1860",
+          "instagram": {
+            "views": 1393,
+            "reach": 1171,
+            "likes": 38,
+            "comments": 4,
+            "saves": 3,
+            "shares": 3,
+            "average_watch_sec": 10.122,
+            "view_rate_pct": 59.7,
+            "url": "https://www.instagram.com/reel/DgiQLmah_KD/"
+          },
+          "tiktok": {
+            "views": 374,
+            "likes": 10,
+            "shares": 1,
+            "average_watch_sec_buffer": 4.81,
+            "duration_sec": 24
+          },
+          "youtube": {
+            "views_buffer": 1242,
+            "likes_buffer": 22
+          },
+          "interpretation": "First clear cross-platform discovery and resonance outlier in this window. Instagram 9.2x current Buffer median views (source difference small), YouTube 10.4x. One example, recent, approval provenance not logged; no family SCALE. The original recording is the premise and sensory payoff itself; no explicit CoM creation destination in observed caption, so brand attention cannot be equated to world discovery."
+        },
+        {
+          "date": "2026-11-09",
+          "family": "Documented surprising cultural fact",
+          "title": "Future Library",
+          "tiktok": {
+            "views": 778,
+            "likes": 1,
+            "shares": 0,
+            "average_watch_sec_buffer": 3.48,
+            "duration_sec": 31
+          },
+          "youtube": {
+            "views_buffer": 266,
+            "likes": 5
+          },
+          "instagram": {
+            "views": 155,
+            "saves": 1
+          },
+          "interpretation": "TikTok top view count, exceptionally thin resonance. No explicit project destination in caption."
+        },
+        {
+          "date": "2026-11-27",
+          "family": "Science-to-world",
+          "title": "Titan methane rain",
+          "tiktok": {
+            "views": 339,
+            "average_watch_sec_buffer": 2.96,
+            "shares": 0
+          },
+          "youtube": {
+            "views_buffer": 202,
+            "likes": 3
+          },
+          "instagram": {
+            "views": 201,
+            "average_watch_sec": 4.555,
+            "view_rate_pct": 38.8
+          },
+          "destination": "https://confluenceofminds.com/titan/",
+          "interpretation": "Direct, relevant bridge to playable creation; repeated historical discovery signal but no verified visits or play. More strategically aligned than generic curiosity."
+        },
+        {
+          "date": "2026-11-24",
+          "family": "Culture-to-world",
+          "title": "William Adams / Anjin",
+          "tiktok": {
+            "views": 281,
+            "average_watch_sec_buffer": 1.93
+          },
+          "youtube": {
+            "views_buffer": 192,
+            "likes": 4
+          },
+          "instagram": {
+            "views": 144,
+            "average_watch_sec": 2.645
+          },
+          "interpretation": "Specific cultural entry point links to existing Omotenashi short and archive; weak retention, no visits measured."
+        },
+        {
+          "date": "2026-11-09",
+          "family": "Personal authored journey / real-to-fiction",
+          "title": "Vieuchange / La Traversée",
+          "instagram": {
+            "views": 173,
+            "average_watch_sec": 9.46,
+            "shares": 1,
+            "saves": 1
+          },
+          "tiktok": {
+            "views": 255,
+            "average_watch_sec_buffer": 3.27
+          },
+          "youtube": {
+            "views_buffer": 46
+          },
+          "interpretation": "Personal archive/story and direct existing audio link give a stronger authored signal and strategic destination; 60 seconds is not automatically wrong, but no listening attributed."
+        },
+        {
+          "date": "2026-11-20",
+          "family": "Product concept",
+          "title": "MemoryX",
+          "instagram": {
+            "views": 121,
+            "likes": 0
+          },
+          "tiktok": {
+            "views": 295,
+            "average_watch_sec_buffer": 2.87
+          },
+          "youtube": {
+            "views_buffer": 1
+          },
+          "interpretation": "Abstract promise not translating across platforms; no measured demo visits. Separate earlier direct partner interest from social performance."
+        },
+        {
+          "date": "2026-11-13",
+          "family": "Product concept",
+          "title": "Centauro / Chouette d'or",
+          "instagram": {
+            "views": 138,
+            "likes": 0
+          },
+          "tiktok": {
+            "views": 258,
+            "likes": 0,
+            "average_watch_sec_buffer": 3.25
+          },
+          "youtube": {
+            "views_buffer": 24
+          },
+          "interpretation": "Reach without measured interest. Prototype explicitly disclosed; do not imply product launch or commission new video."
+        },
+        {
+          "date": "2026-12-01",
+          "family": "Personal authored journey",
+          "title": "Aurora Australis",
+          "instagram": {
+            "views": 148,
+            "average_watch_sec": 2.186,
+            "view_rate_pct": 6.3
+          },
+          "tiktok": {
+            "views": 304,
+            "average_watch_sec_buffer": 2.66
+          },
+          "youtube": {
+            "views_buffer": 18
+          },
+          "interpretation": "A documented real story plus personal archive did not replicate Vieuchange retention; 48s and slow introduction are hypotheses, not established causes."
+        }
+      ],
+      "editorial_audit": {
+        "diversity": "Eight master topics: Future Library, Vieuchange/La Traversée, Centauro/Chouette d'or, MemoryX, Anjin, Titan, Aurora Australis, historical sound. No overuse of one world and no AI-news domination; AI explicit in one Centauro concept and supporting MemoryX functionality. Three other topics are cultural/science curiosities, including two without direct project destination. Broad interests can work but discovery of creations requires an honest relevant bridge, not forced promotion.",
+        "hook_syntax": "Caption openings much more varied and specific; six of eight master openings declarative or factual (including a conversational statement), MemoryX direct question and Centauro/Anjin conversational variants depending channel; not an exact on-screen grammar count. Several endings still ask generic questions. The recording itself and a precise date are stronger propositions than generic abstract questions. No evidence current feed repeats legacy choice-card filler.",
+        "visual_and_audio": "Source credits show original expedition photographs, NASA/ESA materials plus owned Titan teaser, owned Anjin imagery/soundtrack including disclosed AI reconstructions, real historical recording and public-domain patent, illustrative Pexels assets for some cases. Credits do not verify actual first frames or aesthetic execution; no visual sameness/AI-look verdict. Several clips reuse Scott Buckley Horizons (Future Library, Vieuchange, Titan) according to captions; repetition deserves craft attention, not a proven performance confound.",
+        "duration": "24-60 sec, median 33.5 sec from eight Buffer masters (24,24,25.5,31,36,37,48,60). TikTok median watch about 3.1s, roughly 4-20% of nominal duration on examples; Instagram 10.1s on 24s sound and 9.46s on 60s Vieuchange, 2.19s on 48s Aurora. Duration alone does not determine quality. Front-load evidence or action, avoid delayed pitch.",
+        "identity": "The strongest proposition is a creator's cabinet of real wonders, original worlds, and tangible experiments with a distinctive connection to the creations. Do not become generic fact account; editorial bridges and concrete next experiences matter more than branding alone."
+      },
+      "family_decisions": [
+        {
+          "family": "Sensory historical proof / real artifacts",
+          "decision": "HOLD",
+          "confidence": "strong individual discovery signal; low family repeatability",
+          "evidence": "Dec 4 recording exceptional on IG/YT and only TT share, but one master, recent and unlogged QC.",
+          "next_test": "Prioritize one independent sensory-proof sibling for approval, actual artifact/owned sound first and relevant creation bridge where true; not mass scale."
+        },
+        {
+          "family": "Documented scientific/cultural curiosity linked to an actual world (Titan/Anjin/Voynich)",
+          "decision": "MUTATE",
+          "confidence": "medium discovery, low downstream",
+          "evidence": "Historical Voynich/Titan plus new Titan and Anjin directional reach; retention and shares weak. Future Library gets raw reach but no explicit destination.",
+          "next_test": "Use concrete surprising proof first, reveal actual playable/readable/listenable experience early; use existing destination and no extra outreach or tracking."
+        },
+        {
+          "family": "Stray Dogs community discovery",
+          "decision": "MUTATE",
+          "confidence": "medium direct interest; low social replication",
+          "evidence": "Historical 12-share launch not replicated, no current Stray Dogs social master; direct application and collaboration interests documented, no voluntary creator shares confirmed.",
+          "next_test": "If within existing approved scope, favor actual creator work and concrete affinity/benefit over recruitment abstraction; no publishing without both author permissions where needed and Thomas approval."
+        },
+        {
+          "family": "Personal archive / exploration to narrative",
+          "decision": "HOLD",
+          "confidence": "low mixed samples",
+          "evidence": "Vieuchange strong watch on IG but Aurora weaker; two different concepts, no attributable listens.",
+          "next_test": "Preserve personal authorship and direct relevant creation link where available; do not mechanically shorten or declare winner."
+        },
+        {
+          "family": "Abstract product introductions (MemoryX/Centauro/RALUVAAA)",
+          "decision": "HOLD",
+          "confidence": "low family, weak current evidence",
+          "evidence": "TikTok receives distribution but almost no interactions; YouTube MemoryX 1 and Centauro 24. No use/conversion verified.",
+          "next_test": "Only existing authorized production; concrete user action/demo rather than abstract future promise, prototype status clear."
+        },
+        {
+          "family": "Literary original worlds",
+          "decision": "HOLD",
+          "confidence": "insufficient recent comparable sample",
+          "evidence": "No standalone new book master in current window; prior Opaline signal not disproved. No categorical exclusion."
+        },
+        {
+          "family": "Generic choice cards and quote filler",
+          "decision": "KILL",
+          "confidence": "prior documented repeated editorial failure; not retested",
+          "evidence": "No current repeat identified from caption review. Maintain prior exclusion."
+        }
+      ],
+      "owned_audience_monetization": {
+        "website": "Still not instrumented in existing memory; Metricool website returns only a terminal zero placeholder both windows, smartLink rows empty. No verified click-through, game plays, reader/listener visits or demo use. Do not introduce tracker under this review.",
+        "stray_dogs": {
+          "source": "Existing Straydogs workbook, form and Suivi",
+          "form_current_genuine": 1,
+          "form_previous_genuine": 1,
+          "form_total_genuine": 2,
+          "excluded_test": 1,
+          "new_application": "2026-11-23 Æther, self-reported direct exchange with Thomas/the collective; not social acquisition.",
+          "previous_application": "2026-10-26 Fred, direct contact; accepted, onboarding outcome uncertain as logged.",
+          "outreach_period_rows": 62,
+          "rows_marked_sent": 61,
+          "delivery_rejected": 1,
+          "interpretation": "Counts of rows with recorded send date in window, not messages, unique recipients independently deduplicated, delivered email or reach. Nine human-response records (five non-negative/positive including questions and permission, four declines), plus one auto-reply; may include earlier contacts. One new application is included in five non-negative records. Relate requests concrete proposal; Ludwine asks about pricing; Faire Meute agrees to discuss film; Kinza approves specific text/link pending Thomas approval, not publication; no admission inferred. One decline explicitly attributes concern to AI-oriented perceived site. Voluntary creator sharing fields contain only conditional approval/consent, not verified live share. No collaborative audience expansion or organic referral conversion verified."
+        },
+        "partner_register": "Read existing CoM partner register. Earlier Nelson Dellis interest in MemoryX, current late-Nov/Dec mediation approaches logged sent without verified reply in inspected entries; neither social attribution nor paid engagement established.",
+        "monetization": "YouTube reported revenue zero on observed days; no verified downstream book sales, user revenue, paid collaboration, memberships or creator revenue. Stray Dogs currently free according to logged user clarification. No inference of total revenue zero."
+      },
+      "system_reliability": {
+        "status": "NEEDS INTERVENTION",
+        "buffer_org": "My Organization",
+        "sent_current": 24,
+        "matched_current": 0,
+        "unmatched_current": 24,
+        "sent_previous": 33,
+        "matched_previous": 10,
+        "unmatched_previous": 23,
+        "publication_log_total": 49,
+        "latest_experiment_records": "October; no current Buffer IDs",
+        "outreach_git": "Six Oct 10 outbound pitches in com-outreach-log.json; three historical SKIPs in queue. More recent activity exists in existing Drive registers; do not conclude no activity from GitHub alone.",
+        "content_map": "Stale, 12 worlds; active Stray Dogs, Centauro, MemoryX and other editorial pillars not mapped. Production standard has later editorial clarifications; don't treat older map as current permission.",
+        "issues": [
+          "24/24 missing publication IDs vs 23/33 prior; worsening traceability, not proof of unauthorized publication. Approval/QC and world mapping cannot reliably be reconstructed from current log.",
+          "Metricool YouTube lag and missing per-video rows; TikTok watch and traffic source null; existing website attribution absent.",
+          "Visual/video audit blocked; actual frame and soundtrack QC not certified."
+        ],
+        "recommendation": "Within existing records, prioritize provenance discipline and use observed source/interest evidence; no new tracker, automation or permission. No changes made to publication log or live queue."
+      },
+      "next_month_allocation": {
+        "decision": "Discovery-led operating-model refinement, not a wholesale brand pivot. A real individual breakout now exists; no mature clean family SCALE.",
+        "principle": "Maintain existing approval gate and cadence. Indicative priority within already authorized work, not new commissions or permission.",
+        "mix": [
+          "One independent sensory proof / real artifact descendant of sound-history success with direct relevant CoM bridge when natural.",
+          "One or two science/culture-to-world stories with meaningful on-screen project entry point (Titan/Anjin or comparable approved assets), rather than broad fact-only reach.",
+          "One actual creator-value example for Stray Dogs if appropriate rights and explicit approval are available; prioritize verified collaborations and sharing over more generic invitations.",
+          "Selective personal/story or product demo only if distinctive and concretely intelligible; preserve original creative identity. No generic filler."
+        ],
+        "platform_strategy": "TikTok remains strongest typical discovery surface; YouTube Shorts shows upside on concentrated premise and actual sound; IG now demonstrates strong outlier potential and richer retention/propagation, so not just a portfolio. Test platform-specific first seconds and payoff with same concept, not arbitrary 8-second truncation. No Facebook expansion without clean evidence.",
+        "success": "Verified views/reach, watch, saves/shares/comments and genuine downstream interest, applications or voluntary live shares where observable. No presumed reach from contact lists or cross-platform aggregate unique audience. No tracker or external action authorized."
+      },
+      "meaningful_changes": [
+        "Dec 4 historical sound reel: 1393 Metricool IG views, 1171 reach, 10.122s watch, 4 comments, 3 shares, 3 saves; 1242 Buffer YT views and 374 TT with 1 share. First clear individual cross-platform attention event in current review.",
+        "TikTok published-cohort 2884 vs 1337 with fewer posts, median Buffer views 299.5 vs 99, yet weaker likes/watch. Instagram reels 2473 vs 924, shares 4 vs 15, net followers -2 vs +5. YT Buffer cohort 1991 vs 948, primary incomplete.",
+        "Second genuine Stray Dogs application, Æther, direct exchange on 23 Nov. Concrete creator collaboration interest and explicit permission not yet converted to live sharing; AI positioning concern from one refusal.",
+        "All 24 current Buffer posts unlogged, site conversion not measurable; no clean family SCALE."
+      ],
+      "interpretation_status": "mixed_provenance_with_clear_individual_attention_breakout"
     }
   ],
   "heatmap_history": [
