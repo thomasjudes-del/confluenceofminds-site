@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#17232b"><meta name="description" content="Overlap, un puzzle de logique où trois cases font un bâtonnet. 53 grilles, sans hasard."><meta name="apple-mobile-web-app-capable" content="yes"><title>Overlap · Confluence of Minds</title>
+<link rel="canonical" href="https://confluenceofminds.com/overlap/">
+<style>
+:root{color-scheme:dark;--bg:#17232b;--panel:#202e37;--ink:#f8f2e7;--muted:#9db0b4;--teal:#8ae5ce;--gold:#f3be7e;--line:#3a4b54}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#29404a 0,var(--bg) 62%);color:var(--ink);font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100dvh}main{max-width:510px;margin:auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}button,select{font:inherit;color:inherit;min-height:44px;border:1px solid var(--line);border-radius:11px;background:var(--panel);cursor:pointer}button{padding:9px 12px;font-weight:650;touch-action:manipulation}button:active{transform:scale(.97)}button:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}button:disabled{opacity:.35;cursor:default}button[aria-pressed=true]{background:var(--teal);color:#182d30;border-color:var(--teal)}button#v[aria-pressed=true]{background:var(--gold);border-color:var(--gold)}button#mark[aria-pressed=true]{background:#e2d9bf;border-color:#e2d9bf}a{color:var(--muted);text-decoration:none}.top{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.13em;text-transform:uppercase}.brand{font-size:clamp(42px,11vw,62px);letter-spacing:-.085em;line-height:1;font-weight:850;margin:14px 0 2px}.brand span{color:var(--teal)}.tag{color:var(--muted);font-size:12px;margin:0 0 14px}.top button{min-height:35px;font-size:18px;width:36px;padding:3px;border-radius:50%}select{width:100%;padding:10px 12px;font-size:13px;font-weight:650}.levelhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:14px 0 7px}.levelhead strong{font-size:15px;display:block}.levelhead small{color:var(--muted);font-size:12px}.counter{font-size:25px;line-height:1.15;font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}.progress{height:5px;border-radius:20px;background:#35444a;overflow:hidden;margin-bottom:12px}.progress div{height:100%;background:var(--teal);transition:width .18s ease;border-radius:20px}#board{width:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none;filter:drop-shadow(0 9px 16px #0f191d50);border-radius:14px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}.controls .orient{display:flex;align-items:center;justify-content:center;gap:8px}.glyph{display:inline-block;width:25px;height:7px;background:currentColor;border-radius:4px;vertical-align:middle}.glyph.vert{width:7px;height:24px}.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}.actions button{font-size:12px;padding:7px 3px}.actions span{display:block;font-size:18px;line-height:1;margin-bottom:3px}.status{min-height:39px;margin:10px 0 0;font-size:13px;color:var(--muted)}.status:empty:before{content:'Touche le centre ou glisse sur trois cases.'}.status.success{color:var(--teal)}.status.warn{color:#ffb09c}.status.hint{color:#f5d49c}.wide{width:100%;margin-top:5px}.primary{background:var(--teal);color:#172b2c;border-color:var(--teal)}.foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px;font-size:11px;color:var(--muted)}.foot button{background:transparent;border:0;min-height:32px;font-size:11px;color:var(--muted)}.completion{font-size:11px;color:var(--muted);margin:7px 0 0}#win{border:1px solid #47776f;background:#243c3c;border-radius:14px;padding:14px;margin:12px 0}#win strong{display:block;font-size:20px;margin-bottom:6px}dialog{border:1px solid var(--line);background:#253640;color:var(--ink);max-width:420px;width:calc(100% - 32px);border-radius:18px;padding:22px;box-shadow:0 18px 70px #0009}dialog::backdrop{background:#0b1419bb}dialog h2{margin:0 0 10px}dialog p{color:#d1dcd9;margin:10px 0}dialog .example{display:flex;gap:5px;align-items:center;justify-content:center;margin:15px 0}.example span{display:grid;place-items:center;width:45px;height:45px;background:#5bb8ab;color:#142a2a;border-radius:9px;font-weight:800;font-size:20px}.example span:nth-child(3){background:#e5b176}.example span:last-child{background:#d5c695}[hidden]{display:none!important}@media(min-width:650px){main{padding-top:30px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><main><div class="top"><a href="https://confluenceofminds.com/">Confluence of Minds / Play</a><button id="help" aria-label="Règles du jeu">?</button></div><h1 class="brand">overlap<span>.</span></h1><p class="tag">Trois cases. Une seule solution.</p>
+<label for="levels" style="position:absolute;width:1px;height:1px;overflow:hidden">Choisir une grille</label><select id="levels"></select><p class="completion" id="completion"></p>
+<div class="levelhead"><div><strong id="levelname"></strong><small id="subtitle"></small></div><div class="counter" id="counter"></div></div><div class="progress"><div id="bar"></div></div>
+<svg id="board" xmlns="http://www.w3.org/2000/svg" role="group"></svg>
+<div class="controls"><button id="h" class="orient" aria-pressed="true"><i class="glyph"></i>Horizontal</button><button id="v" class="orient" aria-pressed="false"><i class="glyph vert"></i>Vertical</button><button id="place" aria-pressed="true">＋ Placer</button><button id="mark" aria-pressed="false">× Écarter</button></div>
+<div class="actions"><button id="undo"><span>↶</span>Annuler</button><button id="redo"><span>↷</span>Rétablir</button><button id="check"><span>✓</span>Vérifier</button><button id="hint"><span>✦</span>Indice</button></div>
+<p id="status" class="status" role="status" aria-live="polite"></p><button id="apply" class="wide" hidden>Appliquer cette déduction</button>
+<section id="win" hidden><strong>Superbe !</strong>Une grille de plus, sans hasard.<button id="next" class="wide primary">Niveau suivant →</button></section>
+<div class="foot"><span id="save">Progression enregistrée sur cet appareil</span><button id="reset">Recommencer</button></div>
+</main><dialog id="rules"><h2>Comment jouer ?</h2><p>Chaque bâtonnet recouvre exactement trois cases, à l’horizontale ou à la verticale. Ils peuvent se superposer, mais une même position ne peut être utilisée qu’une fois.</p><div class="example" aria-hidden="true"><span>1</span><span>1</span><span>2</span><span>1</span></div><p>Le chiffre indique le nombre de couvertures encore nécessaires. Une coche signifie que la case est complète. Les cases sombres sans chiffre ne doivent jamais être couvertes.</p><p><strong>Deux façons de jouer :</strong> choisis une orientation et touche la case centrale, ou glisse directement d’une extrémité à l’autre sur trois cases. Pour retirer un bâtonnet, touche de nouveau son centre avec la bonne orientation.</p><p>Le mode Écarter marque les positions impossibles. Vérifier signale les erreurs uniquement à ta demande. Les indices reposent sur une déduction réelle.</p><button id="closehelp" class="wide primary">C’est parti</button></dialog>
+<script>const LEVELS=[{"id":"l1","n":4,"a":[2,1,1,0,3,1,1,0,2,0,0,0,1,0,0,0],"label":"Niveau 1","group":"Découverte","steps":2,"cross":0},{"id":"l2","n":4,"a":[0,0,0,1,1,0,0,1,1,1,1,2,2,1,1,0],"label":"Niveau 2","group":"Découverte","steps":5,"cross":0},{"id":"l3","n":4,"a":[1,1,1,1,1,2,2,2,0,0,0,1,1,1,1,0],"label":"Niveau 3","group":"Découverte","steps":6,"cross":0},{"id":"l4","n":4,"a":[1,2,2,0,0,1,1,1,1,3,3,2,0,0,0,1],"label":"Niveau 4","group":"Découverte","steps":7,"cross":0},{"id":"l5","n":4,"a":[1,2,1,0,0,3,2,1,0,3,2,1,0,2,2,1],"label":"Niveau 5","group":"Découverte","steps":8,"cross":0},{"id":"l6","n":4,"a":[1,3,2,1,1,2,1,0,1,3,2,1,2,2,2,0],"label":"Niveau 6","group":"Découverte","steps":9,"cross":0},{"id":"l7","n":4,"a":[1,2,1,0,1,2,2,2,1,2,2,2,2,1,2,1],"label":"Niveau 7","group":"Découverte","steps":11,"cross":0},{"id":"l8","n":4,"a":[2,3,3,2,2,3,2,2,2,4,3,3,1,2,1,1],"label":"Niveau 8","group":"Découverte","steps":12,"cross":0},{"id":"l9","n":5,"a":[2,2,2,1,0,2,0,0,0,0,2,0,2,1,1,1,0,1,0,0,0,0,1,0,0],"label":"Niveau 9","group":"Facile","steps":4,"cross":0},{"id":"l10","n":5,"a":[0,0,0,0,1,1,1,1,0,1,1,0,1,0,1,2,1,2,0,0,1,1,2,1,0],"label":"Niveau 10","group":"Facile","steps":9,"cross":0},{"id":"l11","n":5,"a":[0,2,1,1,0,0,1,1,0,1,0,2,2,1,3,0,1,2,1,3,0,1,0,0,1],"label":"Niveau 11","group":"Facile","steps":10,"cross":0},{"id":"l12","n":5,"a":[1,2,3,1,2,0,1,2,0,1,0,1,4,1,3,0,0,2,0,1,0,0,2,1,2],"label":"Niveau 12","group":"Facile","steps":11,"cross":0},{"id":"l13","n":5,"a":[1,1,1,0,0,1,0,2,2,1,2,0,3,2,2,2,0,2,1,1,1,0,2,1,2],"label":"Niveau 13","group":"Facile","steps":13,"cross":0},{"id":"l14","n":5,"a":[0,0,1,2,1,1,1,0,2,0,1,1,2,4,1,1,1,2,3,1,0,0,2,2,1],"label":"Niveau 14","group":"Facile","steps":14,"cross":0},{"id":"l15","n":5,"a":[0,1,2,3,1,1,1,1,1,1,1,1,2,2,1,2,1,2,0,1,2,1,2,0,0],"label":"Niveau 15","group":"Facile","steps":16,"cross":0},{"id":"l16","n":5,"a":[0,1,2,2,0,2,1,2,2,1,1,1,2,3,1,1,2,2,3,1,0,1,1,1,0],"label":"Niveau 16","group":"Facile","steps":17,"cross":0},{"id":"l17","n":5,"a":[1,2,3,2,0,2,1,4,3,1,2,1,4,3,1,3,1,4,2,2,2,1,2,0,1],"label":"Niveau 17","group":"Facile","steps":18,"cross":0},{"id":"l18","n":5,"a":[1,2,1,2,1,2,2,2,1,2,2,2,1,2,2,2,3,3,2,1,2,2,2,2,1],"label":"Niveau 18","group":"Facile","steps":21,"cross":1},{"id":"l19","n":6,"a":[0,1,2,2,1,0,1,0,0,0,0,1,3,1,3,1,1,1,3,1,3,0,0,1,1,0,2,0,0,0,0,1,2,1,0,0],"label":"Niveau 19","group":"Intermédiaire","steps":11,"cross":0},{"id":"l20","n":6,"a":[0,0,0,0,0,0,0,1,1,1,0,1,1,0,0,1,0,1,2,2,2,4,1,1,2,2,1,3,0,0,2,3,2,2,0,0],"label":"Niveau 20","group":"Intermédiaire","steps":14,"cross":0},{"id":"l21","n":6,"a":[1,2,2,2,2,2,0,1,1,1,2,2,0,2,2,1,1,1,0,0,1,0,1,0,1,1,1,0,0,0,0,0,0,1,1,1],"label":"Niveau 21","group":"Intermédiaire","steps":16,"cross":0},{"id":"l22","n":6,"a":[1,2,2,1,0,0,1,2,3,3,3,1,1,0,1,1,3,0,1,1,0,1,2,0,1,2,1,2,1,0,0,1,0,1,0,0],"label":"Niveau 22","group":"Intermédiaire","steps":18,"cross":0},{"id":"l23","n":6,"a":[1,0,2,2,2,2,1,0,2,1,1,2,1,0,2,0,0,2,1,2,3,0,0,1,0,1,3,2,2,1,1,3,3,2,1,1],"label":"Niveau 23","group":"Intermédiaire","steps":20,"cross":0},{"id":"l24","n":6,"a":[1,1,3,1,1,1,1,1,3,1,1,1,2,2,3,0,0,1,2,2,2,1,1,1,0,1,2,2,1,0,0,1,1,1,0,0],"label":"Niveau 24","group":"Intermédiaire","steps":22,"cross":0},{"id":"l25","n":6,"a":[1,2,1,2,1,1,2,1,1,2,2,0,2,1,1,3,2,1,2,2,3,3,2,0,0,1,2,2,1,0,0,2,1,1,0,0],"label":"Niveau 25","group":"Intermédiaire","steps":24,"cross":0},{"id":"l26","n":6,"a":[1,1,2,2,3,1,1,1,1,2,3,1,2,0,0,0,2,0,2,2,3,3,4,1,1,1,2,2,3,1,1,3,4,3,3,1],"label":"Niveau 26","group":"Intermédiaire","steps":25,"cross":0},{"id":"l27","n":6,"a":[1,2,4,3,3,2,2,2,4,2,2,1,1,2,3,4,4,3,2,3,1,2,2,1,0,2,0,2,2,1,0,2,2,3,2,0],"label":"Niveau 27","group":"Intermédiaire","steps":27,"cross":0},{"id":"l28","n":6,"a":[1,3,4,3,2,1,2,4,4,3,1,1,2,4,3,4,2,3,3,3,3,4,4,3,3,3,3,2,3,2,2,2,2,1,2,1],"label":"Niveau 28","group":"Intermédiaire","steps":32,"cross":2},{"id":"l29","n":7,"a":[0,0,1,0,0,1,0,1,1,2,1,0,1,0,0,0,1,2,2,2,0,1,1,1,2,1,0,0,0,0,0,3,3,3,1,0,1,1,3,0,1,0,0,0,0,1,0,1,0],"label":"Niveau 29","group":"Avancé","steps":17,"cross":0},{"id":"l30","n":7,"a":[0,0,0,0,0,1,0,2,1,2,0,1,3,1,2,1,2,1,0,2,0,2,1,2,1,1,2,0,1,1,0,0,1,2,0,1,2,1,0,1,2,0,0,1,0,0,1,2,1],"label":"Niveau 30","group":"Avancé","steps":21,"cross":0},{"id":"l31","n":7,"a":[0,0,2,2,2,1,0,0,0,1,0,0,1,1,0,0,1,1,1,3,2,0,0,0,2,0,2,1,1,1,1,4,1,1,0,2,2,1,3,1,1,0,2,3,2,2,0,0,0],"label":"Niveau 31","group":"Avancé","steps":24,"cross":0},{"id":"l32","n":7,"a":[2,1,1,0,1,2,1,2,0,0,0,1,2,2,3,2,2,1,1,3,2,1,2,3,3,2,2,3,1,2,2,1,0,1,1,0,0,0,0,1,1,2,0,0,0,0,0,0,0],"label":"Niveau 32","group":"Avancé","steps":26,"cross":0},{"id":"l33","n":7,"a":[1,0,0,1,1,2,0,2,2,3,1,0,2,0,2,1,2,1,0,2,0,0,1,1,1,0,1,1,0,1,2,3,4,2,2,0,1,1,1,3,2,2,0,0,1,0,2,1,1],"label":"Niveau 33","group":"Avancé","steps":30,"cross":0},{"id":"l34","n":7,"a":[0,2,1,1,0,0,0,0,2,0,0,1,1,2,1,3,2,2,2,2,3,1,1,2,2,1,0,3,1,0,2,3,1,1,3,1,1,3,4,3,2,3,1,1,1,2,1,2,1],"label":"Niveau 34","group":"Avancé","steps":32,"cross":0},{"id":"l35","n":7,"a":[2,2,2,2,2,2,2,1,1,1,3,2,1,1,1,1,0,3,3,4,3,1,2,2,1,0,1,2,1,2,3,2,3,3,3,0,0,2,1,2,0,1,0,1,1,1,2,1,1],"label":"Niveau 35","group":"Avancé","steps":36,"cross":0},{"id":"l36","n":7,"a":[1,1,0,1,1,1,0,2,3,1,3,2,3,1,3,4,2,3,2,3,1,3,4,4,3,3,4,3,4,3,4,1,4,2,2,3,2,3,1,4,2,2,2,3,3,2,3,1,1],"label":"Niveau 36","group":"Avancé","steps":42,"cross":1},{"id":"l37","n":8,"a":[0,1,1,2,1,2,2,2,0,0,1,1,1,1,1,2,2,1,2,1,0,0,0,2,1,2,3,3,1,0,0,1,1,1,0,1,0,0,0,0,1,4,3,2,0,0,0,0,0,1,1,0,0,0,0,0,0,1,1,0,0,0,0,0],"label":"Niveau 37","group":"Expert","steps":22,"cross":0},{"id":"l38","n":8,"a":[0,0,0,0,0,0,0,0,0,0,1,1,2,1,1,0,1,1,2,1,1,0,1,0,1,0,0,0,1,2,3,1,1,0,0,0,0,1,1,0,2,1,1,0,1,3,3,1,1,1,1,0,0,1,1,0,0,1,1,1,1,1,2,0],"label":"Niveau 38","group":"Expert","steps":29,"cross":0},{"id":"l39","n":8,"a":[0,0,0,0,1,1,1,0,0,1,0,0,2,2,2,1,0,1,1,2,4,1,0,0,1,2,1,1,2,0,0,0,0,1,0,1,2,2,3,2,2,3,2,1,1,1,2,2,1,3,3,2,1,0,1,2,1,1,1,0,0,0,0,1],"label":"Niveau 39","group":"Expert","steps":32,"cross":0},{"id":"l40","n":8,"a":[0,0,1,0,1,2,3,1,0,0,1,0,0,0,2,1,0,2,3,2,2,3,4,1,0,1,1,0,0,1,2,1,1,3,4,4,2,3,2,1,2,1,1,1,0,3,2,2,1,0,0,2,2,4,2,1,1,0,0,1,1,2,0,0],"label":"Niveau 40","group":"Expert","steps":35,"cross":0},{"id":"l41","n":8,"a":[2,1,1,1,1,0,0,0,1,0,1,3,4,1,0,1,1,1,2,3,4,2,1,1,0,2,3,3,1,1,1,1,0,2,2,3,1,3,2,1,0,2,2,4,0,2,1,1,0,1,0,2,0,3,1,2,0,0,0,1,0,2,1,1],"label":"Niveau 41","group":"Expert","steps":40,"cross":0},{"id":"l42","n":8,"a":[1,1,2,1,2,2,2,1,1,1,2,2,2,3,3,3,3,2,2,0,0,3,4,4,1,0,0,1,2,3,3,2,1,1,1,1,1,1,1,1,1,1,3,1,4,2,2,1,0,0,1,0,2,0,0,0,0,1,3,2,3,1,1,0],"label":"Niveau 42","group":"Expert","steps":42,"cross":0},{"id":"l43","n":8,"a":[1,2,4,3,2,3,2,1,0,0,2,2,2,2,1,1,2,1,3,2,3,3,1,0,3,2,3,2,4,3,2,0,2,2,2,2,1,3,2,1,3,2,1,1,0,1,0,1,1,0,1,1,1,1,1,2,1,0,0,0,0,1,1,2],"label":"Niveau 43","group":"Expert","steps":45,"cross":0},{"id":"l44","n":8,"a":[1,1,3,1,1,1,1,1,2,2,2,1,2,2,1,1,1,1,2,1,1,3,1,2,2,2,2,1,1,1,0,1,2,3,2,0,1,2,0,0,3,3,2,1,1,1,0,0,2,2,2,2,2,2,0,0,1,1,2,3,1,1,0,0],"label":"Niveau 44","group":"Expert","steps":50,"cross":2},{"id":"l45","n":9,"a":[1,1,1,0,2,2,2,2,1,1,1,2,1,3,2,2,2,1,0,0,1,0,1,0,0,1,1,0,0,3,1,1,0,0,0,0,0,0,3,0,0,0,1,0,0,0,1,2,0,0,0,1,0,0,0,1,2,1,1,0,3,1,1,0,1,0,0,0,0,1,0,0,0,0,0,1,1,1,1,0,0],"label":"Niveau 45","group":"Maître","steps":26,"cross":0},{"id":"l46","n":9,"a":[0,0,0,1,0,1,2,3,2,0,0,1,2,2,2,2,3,2,1,1,2,1,0,1,1,4,1,0,0,1,0,1,1,0,2,0,0,0,2,1,3,1,1,2,1,0,0,2,1,3,2,0,0,0,0,0,1,1,2,3,1,1,0,0,0,0,0,0,1,0,0,0,1,1,1,0,0,1,1,1,0],"label":"Niveau 46","group":"Maître","steps":35,"cross":0},{"id":"l47","n":9,"a":[0,0,0,0,0,0,0,0,0,1,0,0,0,1,1,1,0,0,2,1,2,1,2,2,2,1,1,2,0,2,2,3,2,2,1,0,1,0,1,1,0,0,0,1,0,1,0,0,1,1,1,1,1,0,0,2,2,1,1,1,1,1,1,0,1,1,1,3,3,1,0,0,0,2,2,1,1,1,1,1,1],"label":"Niveau 47","group":"Maître","steps":43,"cross":0},{"id":"l48","n":9,"a":[2,2,1,0,1,0,0,1,1,2,1,0,0,2,0,0,1,1,3,2,2,0,3,1,0,1,1,1,2,2,2,4,2,2,0,0,0,2,3,2,3,3,3,1,1,1,3,2,2,2,3,2,1,1,1,2,4,2,3,3,0,0,0,0,2,3,2,2,1,0,0,0,1,1,3,2,4,2,1,0,0],"label":"Niveau 48","group":"Maître","steps":50,"cross":0},{"id":"l49","n":9,"a":[0,0,1,1,2,0,0,0,0,1,0,0,1,2,1,1,1,0,2,2,2,0,2,0,2,3,1,1,2,1,0,2,0,1,2,1,0,2,1,0,2,2,1,2,1,1,2,1,1,1,1,2,1,2,2,1,3,2,1,2,3,2,1,1,0,1,2,1,1,3,2,2,0,0,1,1,1,2,4,3,2],"label":"Niveau 49","group":"Maître","steps":57,"cross":0},{"id":"l50","n":9,"a":[0,0,0,1,1,2,1,2,1,1,0,0,0,1,2,2,1,2,2,1,2,2,1,2,1,1,2,2,1,1,1,1,4,1,1,2,1,2,2,1,0,2,1,1,1,0,2,2,1,1,3,2,1,1,0,1,1,2,2,3,4,2,1,1,2,1,0,0,2,2,1,0,0,1,1,2,2,1,1,0,0],"label":"Niveau 50","group":"Maître","steps":59,"cross":3},{"id":"chat-medium","n":6,"a":[1,1,1,1,1,0,2,2,2,2,3,2,1,3,1,2,2,2,1,3,2,2,3,1,1,3,1,1,1,0,0,2,1,3,2,1],"label":"Défi original · Intermédiaire","group":"Défis originaux","steps":28,"cross":0},{"id":"chat-hard","n":5,"a":[2,2,3,3,2,2,2,1,3,2,3,2,1,2,2,1,2,1,2,1,1,2,2,1,0],"label":"Défi original · Difficile","group":"Défis originaux","steps":19,"cross":1},{"id":"chat-expert","n":8,"a":[0,0,1,1,1,2,1,2,1,1,2,1,0,1,0,1,2,1,2,3,3,2,1,2,2,3,2,3,2,3,1,1,1,2,1,1,2,2,2,3,1,2,2,0,2,3,3,2,0,1,1,1,2,1,2,1,0,0,0,1,2,3,3,1],"label":"Défi original · Expert","group":"Défis originaux","steps":50,"cross":4}];const RESUME=["10h","16h","19h","21h","25h","32h","34h","16v","17v","19v","25v","27v","28v"];function engine(n,a){
+ const bars=[],by=a.map(()=>[]);
+ for(let i=0;i<n*n;i++)for(const d of [1,n]){
+  if(d===1&&(i%n===0||i%n===n-1)||d===n&&(i<n||i>=n*(n-1)))continue;
+  const cells=[i-d,i,i+d];if(cells.some(c=>a[c]===0))continue;
+  const k=bars.length;bars.push({key:i+(d===1?'h':'v'),center:i,dir:d===1?'h':'v',cells});cells.forEach(c=>by[c].push(k));
+ }
+ function next(x){
+  const constraints=[];
+  for(let i=0;i<a.length;i++){let r=a[i],u=[];for(let k of by[i]){if(x[k]===1)r--;else if(x[k]===-1)u.push(k);}if(r<0||r>u.length)return {bad:true,cell:i};if(u.length)constraints.push({r,u,i});}
+  for(const c of constraints)if(c.r===0||c.r===c.u.length)return {type:'basic',cells:[c.i],remain:c.r,available:c.u.length,moves:c.u.map(k=>[k,c.r===0?0:1])};
+  for(let i=0;i<constraints.length;i++)for(let j=i+1;j<constraints.length;j++){
+   const A=constraints[i],B=constraints[j],I=A.u.filter(k=>B.u.includes(k));if(!I.length)continue;
+   const X=A.u.filter(k=>!I.includes(k)),Y=B.u.filter(k=>!I.includes(k));
+   const lo=Math.max(0,A.r-X.length,B.r-Y.length),hi=Math.min(I.length,A.r,B.r);
+   if(lo>hi)return {bad:true,cell:A.i};if(lo!==hi)continue;
+   let moves=[];for(const [u,r]of [[I,lo],[X,A.r-lo],[Y,B.r-lo]])if(u.length&&(r===0||r===u.length))moves.push(...u.map(k=>[k,r===0?0:1]));
+   if(moves.length)return {type:'pair',cells:[A.i,B.i],shared:lo,moves};
+  }return null;
+ }
+ function logic(x){let b=0,p=0;for(let j=0;j<=bars.length;j++){let m=next(x);if(!m)return {solved:!x.includes(-1),b,p,x};if(m.bad)return {bad:true,b,p,x};if(m.type==='basic')b++;else p++;for(const[k,v]of m.moves)x[k]=v;}return {bad:true};}
+ return {bars,by,next,logic};
+};(function boot(){
+ const $=id=>document.getElementById(id);
+ const storeKey='overlap.com.v1';
+ let data={active:'l1',games:{},settings:{dir:'h',mode:'place'}},storageOK=true;
+ try{const saved=JSON.parse(localStorage.getItem(storeKey)||'null');if(saved&&saved.games&&saved.settings)data=saved;}catch(e){storageOK=false;}
+ const clone=s=>({placed:[...s.placed],marks:[...s.marks]});
+ const empty=()=>({placed:[],marks:[]});
+ const query=new URLSearchParams(location.search);
+ if(query.get('resume')==='1'){
+   if(!data.games['chat-medium'])data.games['chat-medium']={state:{placed:RESUME.slice(),marks:[]},undo:[],redo:[],won:false};
+   data.active='chat-medium';
+   try{history.replaceState(null,'',location.pathname);}catch(e){}
+ }
+ let L,E,solution,game,hint=null,wrong=new Set(),focusCells=[],pointer=null;
+ let dir=data.settings.dir==='v'?'v':'h',mode=data.settings.mode==='mark'?'mark':'place';
+ function save(){data.settings={dir,mode};try{localStorage.setItem(storeKey,JSON.stringify(data));}catch(e){storageOK=false;} $('save').textContent=storageOK?'Progression enregistrée sur cet appareil':'Sauvegarde locale indisponible';}
+ function getGame(id){return data.games[id]||(data.games[id]={state:empty(),undo:[],redo:[],won:false});}
+ const select=$('levels');let group;
+ LEVELS.forEach((l,i)=>{if(!group||group.label!==l.group){group=document.createElement('optgroup');group.label=l.group;select.append(group);}const o=document.createElement('option');o.value=l.id;o.textContent=l.label+' · '+l.n+' × '+l.n;group.append(o);});
+ function status(t='',kind=''){const el=$('status');el.textContent=t;el.className='status '+kind;}
+ function clearFeedback(){hint=null;wrong.clear();focusCells=[];$('apply').hidden=true;status();}
+ function counts(){const c=L.a.slice();for(const k of game.state.placed){const b=E.bars.find(v=>v.key===k);if(b)b.cells.forEach(i=>c[i]--);}return c;}
+ function load(id){
+  L=LEVELS.find(x=>x.id===id)||LEVELS[0];data.active=L.id;game=getGame(L.id);E=engine(L.n,L.a);
+  const proof=E.logic(E.bars.map(()=>-1));if(!proof.solved)throw Error('Invalid puzzle');
+  solution=new Set(E.bars.filter((b,k)=>proof.x[k]===1).map(b=>b.key));
+  game.state.placed=game.state.placed.filter(k=>E.bars.some(b=>b.key===k));game.state.marks=game.state.marks.filter(k=>E.bars.some(b=>b.key===k));
+  select.value=L.id;clearFeedback();render();save();
+ }
+ function transact(fn){game.undo.push(clone(game.state));if(game.undo.length>250)game.undo.shift();game.redo=[];fn(game.state);clearFeedback();render();save();}
+ function undo(){if(!game.undo.length)return;game.redo.push(clone(game.state));game.state=game.undo.pop();clearFeedback();render();save();}
+ function redo(){if(!game.redo.length)return;game.undo.push(clone(game.state));game.state=game.redo.pop();clearFeedback();render();save();}
+ function setDir(d){dir=d;renderControls();save();}
+ function setMode(m){mode=m;renderControls();save();}
+ function renderControls(){
+  for(const [id,active]of [['h',dir==='h'],['v',dir==='v'],['place',mode==='place'],['mark',mode==='mark']])$(id).setAttribute('aria-pressed',String(active));
+  $('undo').disabled=!game.undo.length;$('redo').disabled=!game.redo.length;
+ }
+ function tap(i,d=dir){
+  if(i<0||i>=L.a.length)return;
+  const key=i+d,b=E.bars.find(v=>v.key===key),s=game.state;
+  if(!b){status('Impossible : le bâtonnet dépasse ou traverse une case vide.','warn');return;}
+  if(mode==='mark'){
+   if(s.placed.includes(key)){status('Retire d’abord ce bâtonnet pour écarter sa position.','warn');return;}
+   transact(s=>{s.marks=s.marks.includes(key)?s.marks.filter(k=>k!==key):[...s.marks,key];});return;
+  }
+  if(s.placed.includes(key)){transact(s=>{s.placed=s.placed.filter(k=>k!==key);});return;}
+  if(s.marks.includes(key)){status('Cette position est écartée. Désactive sa croix pour la jouer.','warn');return;}
+  const rem=counts();if(b.cells.some(c=>rem[c]<=0)){status('Une des trois cases est déjà complète.','warn');return;}
+  transact(s=>{s.placed.push(key);});if(navigator.vibrate)navigator.vibrate(12);
+ }
+ const svg=$('board'),NS='http://www.w3.org/2000/svg';
+ function el(tag,attrs={},str){const x=document.createElementNS(NS,tag);for(const[k,v]of Object.entries(attrs))x.setAttribute(k,String(v));if(str!==undefined)x.textContent=str;return x;}
+ function add(tag,attrs,str){let x=el(tag,attrs,str);svg.append(x);return x;}
+ function renderBoard(rem){
+  const n=L.n,C=64,G=5,P=7,step=C+G,dim=2*P+n*C+(n-1)*G;
+  const cx=i=>P+(i%n)*step+C/2,cy=i=>P+Math.floor(i/n)*step+C/2;
+  svg.setAttribute('viewBox','0 0 '+dim+' '+dim);svg.setAttribute('aria-label','Grille '+n+' par '+n+'. Choisissez une case centrale ou glissez sur trois cases.');svg.replaceChildren();
+  add('rect',{width:dim,height:dim,rx:14,fill:'#16232c'});
+  L.a.forEach((v,i)=>{add('rect',{x:cx(i)-C/2,y:cy(i)-C/2,width:C,height:C,rx:8,fill:v===0?'#202d35':rem[i]===0?'#30494c':'#30414c',stroke:focusCells.includes(i)?'#f5d276':'none','stroke-width':focusCells.includes(i)?3:0});});
+  for(const k of game.state.placed){
+   const b=E.bars.find(v=>v.key===k);if(!b)continue;const i=b.center,h=b.dir==='h',offset=(h?(i%n)%3:Math.floor(i/n)%3)*11-11,w=22,len=2*step+C-9;
+   const col=wrong.has(k)?'#ff777c':h?'#72dfcb':'#f6ba70';
+   add('rect',{x:h?cx(i)-len/2:cx(i)+offset-w/2,y:h?cy(i)+offset-w/2:cy(i)-len/2,width:h?len:w,height:h?w:len,rx:10,fill:col,opacity:.83,stroke:wrong.has(k)?'#fff0e7':col,'stroke-width':1});
+   add('circle',{cx:h?cx(i):cx(i)+offset,cy:h?cy(i)+offset:cy(i),r:3,fill:'#12232c',opacity:.8});
+  }
+  for(const k of game.state.marks){const b=E.bars.find(v=>v.key===k);if(!b)continue;const i=b.center,h=b.dir==='h';add('text',{x:cx(i)+(h?-21:21),y:cy(i)-17,'font-size':15,'font-weight':800,'text-anchor':'middle',fill:wrong.has(k)?'#ff777c':h?'#a2f5e5':'#ffd49b'},'×');}
+  L.a.forEach((v,i)=>{
+   if(v>0){add('rect',{x:cx(i)-13,y:cy(i)-13,width:26,height:26,rx:10,fill:'#182932',opacity:.9});
+   add('text',{x:cx(i),y:cy(i)+6,'font-family':'system-ui,sans-serif','font-weight':750,'font-size':rem[i]===0?19:22,'text-anchor':'middle',fill:rem[i]===0?'#abdfd0':'#fff7e9'},rem[i]===0?'✓':rem[i]);}
+   const hit=add('rect',{x:cx(i)-C/2,y:cy(i)-C/2,width:C,height:C,rx:8,fill:'transparent','data-cell':i,role:'button',tabindex:v?0:-1,'aria-label':'Ligne '+(Math.floor(i/n)+1)+', colonne '+(i%n+1)+', reste '+rem[i]});hit.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tap(i);}});
+  });
+  if(hint&&hint.moves){for(const [k,v]of hint.moves){const b=E.bars[k];if(!b)continue;add('circle',{cx:cx(b.center),cy:cy(b.center),r:27,stroke:v?'#eaf5c3':'#f6d277','stroke-width':2.5,'stroke-dasharray':'5 5',fill:'none','pointer-events':'none'});}}
+ }
+ function render(){
+  const rem=counts(),total=L.a.reduce((s,v)=>s+v,0)/3,placed=game.state.placed.length,won=rem.every(v=>v===0);
+  $('levelname').textContent=L.label;$('subtitle').textContent=L.n+' × '+L.n+' · '+(L.group==='Défis originaux'?'Défi original':L.group);
+  $('counter').textContent=placed+' / '+total;$('bar').style.width=Math.min(100,placed/total*100)+'%';
+  if(won)game.won=true;
+  $('completion').textContent=LEVELS.filter(l=>l.id.startsWith('l')&&data.games[l.id]?.won).length+' / 50 niveaux terminés';
+  $('win').hidden=!won;$('next').disabled=LEVELS.indexOf(L)===LEVELS.length-1;
+  if(won)status('Parfait ! Toutes les cases sont couvertes.','success');
+  renderControls();renderBoard(rem);
+  for(const o of select.options){const l=LEVELS.find(x=>x.id===o.value);if(l)o.textContent=(data.games[l.id]?.won?'✓ ':'')+l.label+' · '+l.n+' × '+l.n;}
+ }
+ function check(){
+  hint=null;focusCells=[];$('apply').hidden=true;
+  wrong=new Set([...game.state.placed.filter(k=>!solution.has(k)),...game.state.marks.filter(k=>solution.has(k))]);
+  if(wrong.size)status(wrong.size+' position'+(wrong.size>1?'s':'')+' incorrecte'+(wrong.size>1?'s':'')+' en rouge : '+game.state.placed.filter(k=>wrong.has(k)).length+' bâtonnet(s), '+game.state.marks.filter(k=>wrong.has(k)).length+' marque(s).','warn');
+  else status('Tout est correct jusqu’ici. '+game.state.placed.length+' bâtonnets bien placés.','success');
+  renderBoard(counts());
+ }
+ function loc(i){return 'L'+(Math.floor(i/L.n)+1)+' C'+(i%L.n+1);}
+ function giveHint(){
+  const s=game.state;wrong.clear();hint=null;focusCells=[];$('apply').hidden=true;
+  const bad=[...s.placed.filter(k=>!solution.has(k)),...s.marks.filter(k=>solution.has(k))];
+  if(bad.length){wrong.add(bad[0]);status('Cette position rouge empêche la solution. Corrige-la avant de poursuivre.','warn');renderBoard(counts());return;}
+  const x=E.bars.map(b=>s.placed.includes(b.key)?1:s.marks.includes(b.key)?0:-1);hint=E.next(x);
+  if(!hint||hint.bad){status(counts().every(v=>v===0)?'Grille terminée !':'Aucun indice simple disponible.');return;}
+  focusCells=hint.cells;
+  if(hint.type==='basic')status(loc(hint.cells[0])+': '+hint.remain+' couverture(s) restante(s) pour '+hint.available+' position(s) possible(s). '+(hint.remain===0?'Écarte toutes ces positions.':'Toutes ces positions doivent être jouées.') ,'hint');
+  else status(loc(hint.cells[0])+' et '+loc(hint.cells[1])+': leurs contraintes communes imposent '+hint.shared+' bâtonnet(s) partagé(s). Compare les positions restantes.','hint');
+  $('apply').hidden=false;renderBoard(counts());
+ }
+ function applyHint(){if(!hint||!hint.moves)return;const moves=hint.moves.slice();transact(s=>{for(const[k,v]of moves){const key=E.bars[k].key;if(v===1&&!s.placed.includes(key))s.placed.push(key);if(v===0&&!s.marks.includes(key))s.marks.push(key);}});}
+ function point(e){const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(svg.getScreenCTM().inverse()),n=L.n,c=Math.floor((p.x-7)/69),r=Math.floor((p.y-7)/69);return c>=0&&c<n&&r>=0&&r<n?r*n+c:-1;}
+ svg.addEventListener('pointerdown',e=>{if(e.button!==undefined&&e.button!==0)return;const i=point(e);if(i<0)return;pointer={id:e.pointerId,i,x:e.clientX,y:e.clientY};try{svg.setPointerCapture(e.pointerId);}catch(err){}});
+ svg.addEventListener('pointercancel',()=>pointer=null);
+ svg.addEventListener('pointerup',e=>{if(!pointer||pointer.id!==e.pointerId)return;const start=pointer.i,end=point(e),dist=Math.hypot(e.clientX-pointer.x,e.clientY-pointer.y);pointer=null;if(end<0)return;if(start===end||dist<8){tap(start);return;}const r1=Math.floor(start/L.n),r2=Math.floor(end/L.n),c1=start%L.n,c2=end%L.n;if(r1===r2&&Math.abs(c1-c2)===2){setDir('h');tap((start+end)/2,'h');}else if(c1===c2&&Math.abs(r1-r2)===2){setDir('v');tap((start+end)/2,'v');}else status('Glisse d’une extrémité à l’autre sur exactement trois cases.','warn');});
+ $('h').onclick=()=>setDir('h');$('v').onclick=()=>setDir('v');$('place').onclick=()=>setMode('place');$('mark').onclick=()=>setMode('mark');
+ $('undo').onclick=undo;$('redo').onclick=redo;$('check').onclick=check;$('hint').onclick=giveHint;$('apply').onclick=applyHint;
+ $('reset').onclick=()=>{if((game.state.placed.length||game.state.marks.length)&&!confirm('Recommencer cette grille ? Tu pourras annuler cette action.'))return;transact(s=>{s.placed=[];s.marks=[];});};
+ $('next').onclick=()=>{const l=LEVELS[LEVELS.indexOf(L)+1];if(l)load(l.id);};
+ select.onchange=()=>load(select.value);
+ $('help').onclick=()=>{const d=$('rules');if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','');};
+ $('closehelp').onclick=()=>{const d=$('rules');if(typeof d.close==='function')d.close();else d.removeAttribute('open');};
+ load(data.active);
+})();</script></body></html>
